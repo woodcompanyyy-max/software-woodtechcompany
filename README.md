@@ -107,7 +107,7 @@ e gera o `js/config.js` a partir de duas variáveis de ambiente.
 3. Clique em **Deploy**. Framework, build e pasta de saída vêm do `vercel.json` (não precisa mexer).
 4. Cada `git push` no `main` publica de novo sozinho.
 
-Se o deploy falhar com "Defina SUPABASE_URL...", faltou cadastrar a variável: cadastre e clique em **Redeploy**.
+Sem as duas variáveis, o site sobe em **modo local** (sem banco; cada navegador guarda os próprios dados). Depois de cadastrar as duas, clique em **Redeploy** para passar a usar o banco.
 
 ### Netlify (sem Git)
 
