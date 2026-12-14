@@ -1,0 +1,510 @@
+/* Identidade WoodTech (woodteccompany.com.br) aplicada ao CRM.
+   Preto profundo, verde-limão, violeta; Space Grotesk nos títulos e números, Inter no texto;
+   cartões arredondados com borda fina e botões em pílula. Carregar DEPOIS de styles.css. */
+
+/* ---------------------------------------------------------------------
+   Tokens
+   --------------------------------------------------------------------- */
+:root {
+  --wt-lima: #c8ff2e;
+  --wt-lima-rgb: 200, 255, 46;
+  --wt-violeta: #a78bfa;
+  --wt-violeta-rgb: 167, 139, 250;
+  --wt-raio: 18px;
+  --wt-raio-g: 24px;
+  --wt-fonte-titulo: "Space Grotesk", Inter, system-ui, sans-serif;
+  --bs-font-sans-serif: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+[data-bs-theme="dark"] {
+  --crm-fundo: #07070a;
+  --crm-coluna: rgba(16, 16, 21, 0.72);
+  --crm-card: #101015;
+  --crm-borda: rgba(255, 255, 255, 0.08);
+  --crm-texto-suave: #9d9daa;
+
+  --bs-body-bg: #07070a;
+  --bs-body-bg-rgb: 7, 7, 10;
+  --bs-body-color: #ececf1;
+  --bs-body-color-rgb: 236, 236, 241;
+  --bs-secondary-color: #9d9daa;
+  --bs-tertiary-bg: #101015;
+  --bs-secondary-bg: #16161d;
+  --bs-border-color: rgba(255, 255, 255, 0.08);
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.08);
+  --bs-emphasis-color: #fff;
+
+  --bs-primary: var(--wt-lima);
+  --bs-primary-rgb: var(--wt-lima-rgb);
+  --bs-primary-text-emphasis: #dcff7a;
+  --bs-primary-bg-subtle: rgba(200, 255, 46, 0.1);
+  --bs-primary-border-subtle: rgba(200, 255, 46, 0.35);
+  --bs-link-color: var(--wt-lima);
+  --bs-link-color-rgb: var(--wt-lima-rgb);
+  --bs-link-hover-color: #e2ff8f;
+  --bs-link-hover-color-rgb: 226, 255, 143;
+
+  --wt-sobre-lima: #0b0b0f;
+  --wt-brilho: rgba(167, 139, 250, 0.16);
+}
+
+[data-bs-theme="light"] {
+  --wt-lima: #456000;
+  --wt-lima-rgb: 69, 96, 0;
+  --wt-violeta: #6a48d7;
+  --wt-violeta-rgb: 106, 72, 215;
+  --crm-fundo: #f4f4f7;
+  --crm-coluna: rgba(255, 255, 255, 0.8);
+  --crm-card: #ffffff;
+  --crm-borda: #dedee6;
+  --crm-texto-suave: #575764;
+
+  --bs-body-bg: #f4f4f7;
+  --bs-body-color: #0d0d12;
+  --bs-secondary-color: #575764;
+  --bs-border-color: #dedee6;
+  --bs-primary: #456000;
+  --bs-primary-rgb: 69, 96, 0;
+  --bs-primary-bg-subtle: #eef9cd;
+  --bs-primary-border-subtle: #c9e27d;
+  --bs-link-color: #456000;
+  --bs-link-color-rgb: 69, 96, 0;
+  --bs-link-hover-color: #2f4200;
+
+  --wt-sobre-lima: #ffffff;
+  --wt-brilho: rgba(124, 92, 210, 0.1);
+}
+
+/* ---------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------- */
+body {
+  font-family: var(--bs-font-sans-serif);
+  background:
+    radial-gradient(1100px 520px at 85% -10%, var(--wt-brilho), transparent 65%),
+    radial-gradient(800px 420px at -10% 110%, rgba(var(--wt-lima-rgb), 0.05), transparent 60%),
+    var(--crm-fundo);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grade de pontos discreta, como no site */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+[data-bs-theme="light"] body::before {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+}
+
+h1, h2, h3, h4, h5, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .modal-title,
+.kpi-valor, .kpi b, .chip-num, .badge, .display-6 {
+  font-family: var(--wt-fonte-titulo);
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: rgba(var(--wt-lima-rgb), 0.35);
+}
+
+/* ---------------------------------------------------------------------
+   Barra do topo
+   --------------------------------------------------------------------- */
+.barra-topo {
+  background: var(--crm-coluna) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--crm-borda) !important;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--wt-fonte-titulo);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--bs-body-color);
+  text-decoration: none;
+}
+.marca img {
+  width: 34px;
+  height: 34px;
+}
+[data-bs-theme="light"] .marca img,
+[data-bs-theme="light"] .logo-login {
+  filter: invert(1);
+}
+.marca span {
+  font-weight: 500;
+  color: var(--crm-texto-suave);
+}
+
+/* ---------------------------------------------------------------------
+   Botões em pílula
+   --------------------------------------------------------------------- */
+.btn {
+  --bs-btn-border-radius: 999px;
+  --bs-btn-font-weight: 600;
+  border-radius: 999px;
+}
+.btn-sm {
+  --bs-btn-padding-x: 0.85rem;
+}
+.btn-group > .btn {
+  border-radius: 0;
+}
+.btn-group > .btn:first-of-type,
+.btn-group > .btn-check:first-child + .btn {
+  border-top-left-radius: 999px;
+  border-bottom-left-radius: 999px;
+}
+.btn-group > .btn:last-child,
+.btn-group > .btn:last-of-type {
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 999px;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--wt-sobre-lima);
+  --bs-btn-bg: var(--wt-lima);
+  --bs-btn-border-color: var(--wt-lima);
+  --bs-btn-hover-color: var(--wt-sobre-lima);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--wt-lima) 85%, #fff);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--wt-lima) 85%, #fff);
+  --bs-btn-active-color: var(--wt-sobre-lima);
+  --bs-btn-active-bg: color-mix(in srgb, var(--wt-lima) 80%, #000);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--wt-lima) 80%, #000);
+  --bs-btn-disabled-color: var(--wt-sobre-lima);
+  --bs-btn-disabled-bg: var(--wt-lima);
+  --bs-btn-disabled-border-color: var(--wt-lima);
+  box-shadow: 0 0 0 0 rgba(var(--wt-lima-rgb), 0);
+  transition: box-shadow 0.2s, background-color 0.2s, transform 0.1s;
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 24px -6px rgba(var(--wt-lima-rgb), 0.55);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--wt-lima);
+  --bs-btn-border-color: rgba(var(--wt-lima-rgb), 0.45);
+  --bs-btn-hover-color: var(--wt-sobre-lima);
+  --bs-btn-hover-bg: var(--wt-lima);
+  --bs-btn-hover-border-color: var(--wt-lima);
+  --bs-btn-active-color: var(--wt-sobre-lima);
+  --bs-btn-active-bg: var(--wt-lima);
+  --bs-btn-active-border-color: var(--wt-lima);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--crm-borda);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-hover-bg: rgba(255, 255, 255, 0.06);
+  --bs-btn-hover-border-color: rgba(var(--wt-lima-rgb), 0.5);
+  --bs-btn-active-color: var(--wt-sobre-lima);
+  --bs-btn-active-bg: var(--wt-lima);
+  --bs-btn-active-border-color: var(--wt-lima);
+}
+[data-bs-theme="light"] .btn-outline-secondary {
+  --bs-btn-hover-bg: rgba(0, 0, 0, 0.04);
+}
+
+/* Botões de visão (Hoje / Funil / Lista / Resultados) */
+.btn-check:checked + .btn-outline-secondary {
+  color: var(--wt-sobre-lima);
+  background: var(--wt-lima);
+  border-color: var(--wt-lima);
+}
+
+/* ---------------------------------------------------------------------
+   Cartões, modais, tabelas e campos
+   --------------------------------------------------------------------- */
+.card,
+.modal-content,
+.list-group,
+.dropdown-menu,
+.toast {
+  --bs-card-bg: var(--crm-card);
+  --bs-card-border-color: var(--crm-borda);
+  --bs-card-border-radius: var(--wt-raio-g);
+  --bs-card-inner-border-radius: calc(var(--wt-raio-g) - 1px);
+  --bs-modal-bg: var(--crm-card);
+  --bs-modal-border-color: var(--crm-borda);
+  --bs-modal-border-radius: var(--wt-raio-g);
+  --bs-modal-inner-border-radius: calc(var(--wt-raio-g) - 1px);
+  --bs-list-group-bg: transparent;
+  --bs-list-group-border-color: var(--crm-borda);
+  --bs-list-group-border-radius: var(--wt-raio);
+  --bs-dropdown-bg: var(--crm-card);
+  --bs-dropdown-border-color: var(--crm-borda);
+  --bs-dropdown-border-radius: 14px;
+  --bs-dropdown-link-active-bg: var(--wt-lima);
+  --bs-dropdown-link-active-color: var(--wt-sobre-lima);
+}
+
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .modal-content {
+  background-color: rgba(16, 16, 21, 0.92);
+}
+
+.modal-content {
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+}
+.modal-backdrop {
+  --bs-backdrop-opacity: 0.7;
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--crm-borda);
+}
+.table > thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--crm-texto-suave);
+}
+
+.form-control,
+.form-select {
+  border-radius: 12px;
+  border-color: var(--crm-borda);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+[data-bs-theme="light"] .form-control,
+[data-bs-theme="light"] .form-select {
+  background-color: #fff;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(var(--wt-lima-rgb), 0.6);
+  box-shadow: 0 0 0 0.2rem rgba(var(--wt-lima-rgb), 0.15);
+}
+.form-check-input:checked {
+  background-color: var(--wt-lima);
+  border-color: var(--wt-lima);
+}
+[data-bs-theme="dark"] .form-check-input:checked[type="checkbox"] {
+  --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%230b0b0f' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+}
+.input-group > .form-control,
+.input-group > .btn {
+  border-radius: 12px;
+}
+
+:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  outline-color: var(--wt-lima);
+}
+
+.nav-tabs {
+  --bs-nav-tabs-border-color: var(--crm-borda);
+  --bs-nav-tabs-link-active-bg: transparent;
+  --bs-nav-tabs-link-active-border-color: transparent transparent var(--wt-lima);
+  --bs-nav-link-color: var(--crm-texto-suave);
+  --bs-nav-link-hover-color: var(--bs-body-color);
+}
+.nav-tabs .nav-link {
+  border-width: 0 0 2px;
+  font-weight: 600;
+}
+.nav-tabs .nav-link.active {
+  color: var(--bs-body-color);
+}
+
+/* Avisos */
+.alert {
+  border-radius: var(--wt-raio);
+}
+.alert-info {
+  --bs-alert-bg: rgba(var(--wt-violeta-rgb), 0.1);
+  --bs-alert-border-color: rgba(var(--wt-violeta-rgb), 0.3);
+  --bs-alert-color: var(--bs-body-color);
+}
+.alert-info b {
+  color: var(--wt-violeta);
+}
+
+.text-bg-primary {
+  color: var(--wt-sobre-lima) !important;
+  background-color: var(--wt-lima) !important;
+}
+.spinner-border.text-primary {
+  color: var(--wt-lima) !important;
+}
+
+/* ---------------------------------------------------------------------
+   Peças do CRM
+   --------------------------------------------------------------------- */
+.coluna,
+.quadro .coluna {
+  border-radius: var(--wt-raio-g);
+  border: 1px solid var(--crm-borda);
+}
+.card-lead,
+.item-fila,
+.kpi,
+.resumo-bloco,
+.bloco-painel,
+.zona-arquivo,
+.previa-msg {
+  border-radius: var(--wt-raio) !important;
+}
+.chip {
+  border-radius: 999px !important;
+}
+.chip[aria-pressed="true"] {
+  color: var(--wt-sobre-lima);
+  background: var(--wt-lima);
+  border-color: var(--wt-lima);
+}
+
+#titulo-visao {
+  font-family: var(--wt-fonte-titulo);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+/* Brilho na borda do card principal do dia, como o quadro do site */
+.banner-dia {
+  position: relative;
+  border-radius: var(--wt-raio-g) !important;
+  border: 1px solid rgba(var(--wt-lima-rgb), 0.25) !important;
+  background:
+    linear-gradient(135deg, rgba(var(--wt-lima-rgb), 0.08), rgba(var(--wt-violeta-rgb), 0.08)),
+    var(--crm-card) !important;
+}
+
+/* ---------------------------------------------------------------------
+   Tela de login
+   --------------------------------------------------------------------- */
+.login-card {
+  max-width: 420px;
+  border-radius: 28px !important;
+  border: 1px solid rgba(var(--wt-lima-rgb), 0.18) !important;
+  box-shadow: 0 30px 90px -30px rgba(var(--wt-violeta-rgb), 0.45);
+}
+.login-titulo {
+  font-family: var(--wt-fonte-titulo);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.login-titulo .destaque {
+  background: linear-gradient(90deg, var(--wt-lima), #6ee7f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--crm-borda);
+  border-radius: 999px;
+  font: 500 0.7rem "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--crm-texto-suave);
+}
+.selo::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wt-lima);
+  box-shadow: 0 0 10px var(--wt-lima);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary {
+    transition: none;
+  }
+}
+
+/* Celular: os botões do topo quebram de linha em vez de sair da tela */
+@media (max-width: 575.98px) {
+  .barra-topo .container-fluid {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .barra-topo .container-fluid > .ms-auto {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-left: 0 !important;
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Aba Representantes
+   --------------------------------------------------------------------- */
+.grade-reps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.card-rep {
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card-rep:hover {
+  border-color: rgba(var(--wt-lima-rgb), 0.35);
+}
+.card-rep-form {
+  border-color: rgba(var(--wt-lima-rgb), 0.4);
+}
+.avatar-rep {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font: 700 1rem var(--wt-fonte-titulo);
+  color: var(--wt-sobre-lima);
+  background: linear-gradient(135deg, var(--wt-lima), var(--wt-violeta));
+}
+.numeros-rep {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--crm-borda);
+}
+[data-bs-theme="light"] .numeros-rep {
+  background: #f7f7fa;
+}
+.numeros-rep dt {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--crm-texto-suave);
+}
+.numeros-rep dd {
+  margin: 0;
+  font: 700 1.05rem var(--wt-fonte-titulo);
+}
+
+/* Botão de visão escondido no fim do grupo: o anterior fecha a pílula */
+.btn-group > .btn:has(+ .btn-check + .btn.d-none) {
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 999px;
+}

@@ -1,5 +1,5 @@
 // Login, sessão e saída.
-import { supabase, mensagemDeErro } from './supabase.js';
+import { supabase, mensagemDeErro, MODO_LOCAL } from './supabase.js';
 import { carregando } from './ui.js';
 
 const PAGINA_LOGIN = 'index.html';
@@ -15,6 +15,10 @@ export async function iniciarLogin() {
 
   const form = document.getElementById('form-login');
   const alerta = document.getElementById('login-erro');
+
+  if (MODO_LOCAL) {
+    form.insertAdjacentHTML('beforebegin', '<div class="alert alert-info small"><b>Modo local (sem banco).</b> Entre com qualquer e-mail e qualquer senha. Os dados ficam salvos só neste navegador.</div>');
+  }
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();

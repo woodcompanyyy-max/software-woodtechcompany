@@ -1,4 +1,4 @@
-# CRM WoodTec Company
+# CRM WoodTech Company
 
 CRM próprio para prospecção B2B e envio de mensagens pelo WhatsApp.
 HTML + Bootstrap 5 + JavaScript puro (ES Modules) + Supabase. Sem etapa de build.
@@ -34,6 +34,12 @@ HTML + Bootstrap 5 + JavaScript puro (ES Modules) + Supabase. Sem etapa de build
 - **Resultados:** conversão, ciclo médio, funil, leads por origem e segmento, mensagens e fechamentos por vendedor.
 
 ---
+
+## Financeiro, papéis e modo local
+
+- **Financeiro** (`financeiro.html`): o WoodTech Financeiro (Metas, Propostas, Operacional, DRE, Comissões, Notas fiscais, Clientes, Preços e mercado) rodando sem alteração. A única linha a mais carrega `financeiro/ponte.js`, que faz o papel do servidor: guarda os dados, guarda os PDFs das notas e exige login. Os dados reais da carga inicial ficam em `financeiro/dados-iniciais.json`, **fora do Git** (o repositório é público).
+- **Papéis:** *sócio* vê tudo. *Representante* vê só os leads dele, monta propostas (sem custo, imposto e margem) e vê as comissões dele. O sócio define o papel em **Configurações → Equipe** e liga cada representante ao cadastro dele na aba Comissões do financeiro.
+- **Modo local** (`MODO_LOCAL = true` no `js/config.js`): roda sem banco. Qualquer e-mail e senha entram; tudo fica salvo só no navegador. O primeiro a entrar vira sócio. Para voltar ao banco, mude para `false`.
 
 ## 1. Criar o projeto no Supabase
 

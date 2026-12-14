@@ -1,10 +1,16 @@
 // Cliente Supabase único para todo o app + helper de erro.
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+import * as config from './config.js';
+import { criarClienteLocal } from './supabase-local.js';
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true },
-});
+/** Sem banco: tudo fica salvo no navegador (ligado por MODO_LOCAL = true no config.js). */
+export const MODO_LOCAL = config.MODO_LOCAL === true;
+
+export const supabase = MODO_LOCAL
+  ? criarClienteLocal()
+  : createClient(config.SUPABASE_URL, config.SUPABASE_ANON_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true },
+  });
 
 /**
  * Converte o erro do Supabase numa mensagem em português para o usuário.

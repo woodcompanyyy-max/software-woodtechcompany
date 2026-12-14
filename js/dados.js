@@ -12,11 +12,26 @@ async function resultado(consulta) {
 // Equipe
 // ---------------------------------------------------------------------
 export function listarMembros() {
-  return resultado(supabase.from('membros').select('user_id, nome, email').order('nome'));
+  return resultado(supabase.from('membros').select('user_id, nome, email, papel, representante_id').order('nome'));
 }
 
 export function renomearMembro(userId, nome) {
   return resultado(supabase.from('membros').update({ nome }).eq('user_id', userId).select().single());
+}
+
+/** Só o sócio: define se o membro é sócio ou representante e a qual representante do financeiro ele corresponde. */
+export function definirPapel(userId, papel, representanteId = null) {
+  return resultado(supabase.from('membros')
+    .update({ papel, representante_id: papel === 'representante' ? representanteId : null })
+    .eq('user_id', userId).select().single());
+}
+
+export function listarRepresentantesFinanceiro() {
+  return resultado(supabase.rpc('representantes_financeiro'));
+}
+
+export function listarComissoes(representanteId = null) {
+  return resultado(supabase.rpc('minhas_comissoes', { p_representante_id: representanteId }));
 }
 
 // ---------------------------------------------------------------------
@@ -100,4 +115,21 @@ export async function lerConfig(chave) {
 export function salvarConfig(chave, valor) {
   return resultado(supabase.from('configuracoes_equipe')
     .upsert({ chave, valor, atualizado_em: new Date().toISOString() }));
+}
+
+// ---------------------------------------------------------------------
+// Representantes (cadastro compartilhado com a aba Comissões do financeiro)
+// ---------------------------------------------------------------------
+export function painelRepresentantes() {
+  return resultado(supabase.rpc('representantes_painel'));
+}
+
+export function salvarRepresentante({ id = null, nome, tel, pct, userId = null }) {
+  return resultado(supabase.rpc('salvar_representante', {
+    p_id: id, p_nome: nome, p_tel: tel, p_pct: pct, p_user_id: userId,
+  }));
+}
+
+export function excluirRepresentante(id) {
+  return resultado(supabase.rpc('excluir_representante', { p_id: id }));
 }

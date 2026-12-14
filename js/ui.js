@@ -152,3 +152,8 @@ export function carregando(botao, texto = 'Salvando...') {
     botao.innerHTML = original;
   };
 }
+
+/** R$ 1.234,56 */
+export function formatarMoeda(valor) {
+  return (Number(valor) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}

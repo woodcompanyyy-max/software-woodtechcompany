@@ -9,7 +9,7 @@ export const MODELOS_SUGERIDOS = [
     titulo: 'Geral — primeiro contato',
     padrao: true,
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. A gente ajuda empresas a conseguir mais clientes pela internet, '
+      + 'Me chamo {vendedor}, sou da WoodTech. A gente ajuda empresas a conseguir mais clientes pela internet, '
       + 'com site, página de captação e automação no WhatsApp.\n\n'
       + 'Posso te mostrar em 2 minutos uma ideia para a {empresa}?',
   },
@@ -20,7 +20,7 @@ export const MODELOS_SUGERIDOS = [
     etapa_gatilho: 'Novo',
     servico_gatilho: 'Site institucional',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Procurei a {empresa} no Google e não encontrei um site de vocês.\n\n'
+      + 'Me chamo {vendedor}, sou da WoodTech. Procurei a {empresa} no Google e não encontrei um site de vocês.\n\n'
       + 'Hoje a maioria das pessoas pesquisa antes de agendar, e quem não aparece acaba perdendo esse cliente '
       + 'para o concorrente. A gente cria sites rápidos, bonitos e com botão direto para o WhatsApp.\n\n'
       + 'Posso te mandar um exemplo de como ficaria o de vocês?',
@@ -30,7 +30,7 @@ export const MODELOS_SUGERIDOS = [
     etapa_gatilho: 'Novo',
     servico_gatilho: 'Landing page',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Trabalhamos com páginas de captação: uma página única, direta, '
+      + 'Me chamo {vendedor}, sou da WoodTech. Trabalhamos com páginas de captação: uma página única, direta, '
       + 'feita para transformar quem chega do Instagram ou do Google em contato no WhatsApp.\n\n'
       + 'Para profissionais como você costuma funcionar muito bem. Quer que eu te mostre um modelo?',
   },
@@ -39,7 +39,7 @@ export const MODELOS_SUGERIDOS = [
     etapa_gatilho: 'Novo',
     servico_gatilho: 'E-commerce',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Vi os produtos da {empresa} e pensei num catálogo online, '
+      + 'Me chamo {vendedor}, sou da WoodTech. Vi os produtos da {empresa} e pensei num catálogo online, '
       + 'onde o cliente escolhe os itens e o pedido já chega pronto no seu WhatsApp.\n\n'
       + 'Economiza tempo de atendimento e passa mais profissionalismo. Posso te mandar um exemplo?',
   },
@@ -48,7 +48,7 @@ export const MODELOS_SUGERIDOS = [
     etapa_gatilho: 'Novo',
     servico_gatilho: 'Catálogo',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Fazemos catálogos digitais: um link com todos os seus produtos, '
+      + 'Me chamo {vendedor}, sou da WoodTech. Fazemos catálogos digitais: um link com todos os seus produtos, '
       + 'fotos e preços, que o cliente abre no celular e já pede pelo WhatsApp.\n\n'
       + 'Chega de mandar foto por foto. Quer ver como ficaria para a {empresa}?',
   },
@@ -57,7 +57,7 @@ export const MODELOS_SUGERIDOS = [
     etapa_gatilho: 'Novo',
     servico_gatilho: 'Automação',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. A gente automatiza o atendimento no WhatsApp: '
+      + 'Me chamo {vendedor}, sou da WoodTech. A gente automatiza o atendimento no WhatsApp: '
       + 'responde as dúvidas comuns, agenda horários e envia lembretes sozinho, 24 horas por dia.\n\n'
       + 'Vocês perdem tempo respondendo sempre as mesmas perguntas aí na {empresa}?',
   },
@@ -68,7 +68,7 @@ export const MODELOS_SUGERIDOS = [
     etapa_gatilho: 'Novo',
     segmento_gatilho: 'Veterinária',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Estamos ajudando clínicas veterinárias da região a aparecer no Google '
+      + 'Me chamo {vendedor}, sou da WoodTech. Estamos ajudando clínicas veterinárias da região a aparecer no Google '
       + 'quando alguém pesquisa "veterinário perto de mim", com um site que leva direto para o WhatsApp.\n\n'
       + 'Posso te mostrar como ficaria para a {empresa}?',
   },
@@ -77,7 +77,7 @@ export const MODELOS_SUGERIDOS = [
     etapa_gatilho: 'Novo',
     segmento_gatilho: 'Odontologia',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Trabalhamos com clínicas odontológicas criando sites e páginas '
+      + 'Me chamo {vendedor}, sou da WoodTech. Trabalhamos com clínicas odontológicas criando sites e páginas '
       + 'para tratamentos como implante, clareamento e ortodontia, com agendamento direto pelo WhatsApp.\n\n'
       + 'Posso te mandar um exemplo que fizemos para outra clínica?',
   },
@@ -86,7 +86,7 @@ export const MODELOS_SUGERIDOS = [
     etapa_gatilho: 'Novo',
     segmento_gatilho: 'Estética',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Vi o trabalho da {empresa} e acho que dá para atrair bem mais '
+      + 'Me chamo {vendedor}, sou da WoodTech. Vi o trabalho da {empresa} e acho que dá para atrair bem mais '
       + 'clientes com uma página mostrando os procedimentos, antes e depois e agendamento pelo WhatsApp.\n\n'
       + 'Quer que eu te mostre uma ideia?',
   },
@@ -95,7 +95,7 @@ export const MODELOS_SUGERIDOS = [
     etapa_gatilho: 'Novo',
     segmento_gatilho: 'Psicologia',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Crio páginas profissionais para psicólogos: apresentação, '
+      + 'Me chamo {vendedor}, sou da WoodTech. Crio páginas profissionais para psicólogos: apresentação, '
       + 'abordagem, formas de atendimento (presencial e online) e um botão para o paciente agendar pelo WhatsApp, '
       + 'tudo dentro das orientações do CFP.\n\n'
       + 'Faz sentido eu te mostrar um exemplo?',
@@ -105,7 +105,7 @@ export const MODELOS_SUGERIDOS = [
     etapa_gatilho: 'Novo',
     segmento_gatilho: 'Podologia',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Muita gente procura podólogo no Google quando está com dor e quer '
+      + 'Me chamo {vendedor}, sou da WoodTech. Muita gente procura podólogo no Google quando está com dor e quer '
       + 'resolver rápido. Um site simples, com os serviços e botão de WhatsApp, faz a {empresa} ser encontrada nessa hora.\n\n'
       + 'Posso te mostrar como ficaria?',
   },
@@ -114,7 +114,7 @@ export const MODELOS_SUGERIDOS = [
     etapa_gatilho: 'Novo',
     segmento_gatilho: 'Fisioterapia',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Ajudamos clínicas de fisioterapia a receber mais pacientes '
+      + 'Me chamo {vendedor}, sou da WoodTech. Ajudamos clínicas de fisioterapia a receber mais pacientes '
       + 'particulares com um site que explica os tratamentos e leva direto para o agendamento no WhatsApp.\n\n'
       + 'Quer ver um exemplo?',
   },
@@ -123,14 +123,14 @@ export const MODELOS_SUGERIDOS = [
   {
     titulo: 'Site fora do ar',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Tentei acessar o site da {empresa} e ele não está abrindo. '
+      + 'Me chamo {vendedor}, sou da WoodTech. Tentei acessar o site da {empresa} e ele não está abrindo. '
       + 'Quem procura vocês no Google pode estar desistindo por causa disso.\n\n'
       + 'Se quiser, dou uma olhada no que aconteceu e te passo o caminho para resolver. Sem compromisso.',
   },
   {
     titulo: 'Site desatualizado',
     texto: '{saudacao}, {responsavel}! Tudo bem?\n\n'
-      + 'Me chamo {vendedor}, sou da WoodTec. Dei uma olhada no site da {empresa}: ele funciona, mas no celular '
+      + 'Me chamo {vendedor}, sou da WoodTech. Dei uma olhada no site da {empresa}: ele funciona, mas no celular '
       + 'fica difícil de navegar e não tem um caminho claro para o cliente chamar no WhatsApp.\n\n'
       + 'Posso te mostrar em 2 minutos o que mudaria para ele trazer mais contatos?',
   },

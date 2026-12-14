@@ -20,7 +20,9 @@ import { criarEnvio } from './envio.js';
 import { criarImportacao } from './importacao.js';
 import { criarConfiguracoes } from './configuracoes.js';
 import { criarBuscador } from './buscador.js';
-import { supabase, mensagemDeErro } from './supabase.js';
+import { criarComissoes } from './comissoes.js';
+import { criarRepresentantes } from './representantes.js';
+import { supabase, mensagemDeErro, MODO_LOCAL } from './supabase.js';
 import {
   toast, estadoVazio, mostrarErros, limparValidacao, marcarInvalido, carregando, escapeHtml, confirmar,
 } from './ui.js';
@@ -28,13 +30,14 @@ import {
 const CHAVE_VISAO = 'crm-visao';
 const CHAVE_TEMA = 'crm-tema';
 const CHAVE_VENDEDOR = 'crm-filtro-vendedor';
-const VISOES = ['hoje', 'funil', 'lista', 'resultados'];
+const VISOES = ['hoje', 'funil', 'lista', 'resultados', 'representantes'];
 
 const TITULOS = {
   hoje: ['Hoje', 'Quem precisa de contato agora. Resolva de cima para baixo.'],
   funil: ['Pipeline', 'Arraste o card para mudar a etapa. O próximo retorno é agendado sozinho.'],
   lista: ['Lista', 'Todos os leads em tabela, por prioridade.'],
   resultados: ['Resultados', 'Como está o comercial no período.'],
+  representantes: ['Representantes', 'Quem vende com vocês: cadastro, login, leads e comissões.'],
 };
 
 const estado = {
@@ -60,6 +63,7 @@ const el = {
   funil: document.getElementById('visao-funil'),
   lista: document.getElementById('visao-lista'),
   resultados: document.getElementById('visao-resultados'),
+  representantes: document.getElementById('visao-representantes'),
   carregando: document.getElementById('carregando'),
   vazio: document.getElementById('estado-vazio'),
   contador: document.getElementById('contador-leads'),
@@ -176,11 +180,17 @@ const buscador = criarBuscador({
     render();
   },
 });
+const comissoes = criarComissoes();
+const representantes = criarRepresentantes(el.representantes, {
+  membros: () => estado.membros,
+  onMudou: async () => { estado.membros = await dados.listarMembros(); prepararVendedores(); },
+});
 const configuracoes = criarConfiguracoes({
   mensagens: () => estado.mensagens,
+  ehSocio: () => ehSocio(),
   setMensagens: (lista) => { estado.mensagens = lista; },
   membros: () => estado.membros,
-  setMembros: (lista) => { estado.membros = lista; prepararVendedores(); render(); },
+  setMembros: (lista) => { estado.membros = lista; aplicarPapel(); prepararVendedores(); render(); },
   usuarioId: () => estado.usuario?.id,
   nomeUsuario,
 });
@@ -199,9 +209,13 @@ async function iniciar() {
   document.getElementById('btn-buscar-leads').addEventListener('click', () => buscador.abrir());
   document.getElementById('btn-importar').addEventListener('click', () => importacao.abrir());
   document.getElementById('btn-config').addEventListener('click', () => configuracoes.abrir());
+  document.getElementById('btn-comissoes').addEventListener('click', () => comissoes.abrir());
   document.querySelectorAll('[data-acao="novo-lead"]').forEach((b) =>
     b.addEventListener('click', () => abrirFormulario(null)));
 
+  if (MODO_LOCAL) {
+    el.filtros.insertAdjacentHTML('beforebegin', '<div class="alert alert-info py-2 small" id="aviso-local"><b>Modo local:</b> sem banco de dados. Tudo o que você fizer fica salvo só neste navegador.</div>');
+  }
   prepararFiltros();
   prepararFormulario();
   await carregarTudo();
@@ -223,8 +237,32 @@ async function carregarTudo() {
   estado.membros = membros.value ?? [];
   estado.mensagens = mensagens.value ?? [];
   if (!falhaSchema && !estado.membros.some((m) => m.user_id === estado.usuario.id)) avisoSchema();
+  aplicarPapel();
   prepararVendedores();
   await carregarLeads();
+}
+
+/** Sócio vê tudo. Representante: só os leads dele, propostas e as comissões dele. */
+function ehSocio() {
+  return estado.membros.find((m) => m.user_id === estado.usuario?.id)?.papel === 'socio';
+}
+
+function aplicarPapel() {
+  const socio = ehSocio();
+  const mostrar = (id, sim) => document.getElementById(id).classList.toggle('d-none', !sim);
+  mostrar('btn-buscar-leads', socio);
+  mostrar('btn-importar', socio);
+  mostrar('btn-config', socio);
+  mostrar('btn-financeiro', true);
+  mostrar('btn-comissoes', !socio);
+  mostrar('rotulo-visao-representantes', socio);
+  if (!socio && estado.visao === 'representantes') {
+    estado.visao = 'hoje';
+    document.getElementById('visao-hoje-btn').checked = true;
+  }
+  document.getElementById('rotulo-financeiro').textContent = socio ? 'Financeiro' : 'Propostas';
+  document.getElementById('btn-financeiro').title = socio ? 'DRE, metas, propostas, notas e comissões' : 'Montar proposta em PDF';
+  document.body.dataset.papel = socio ? 'socio' : 'representante';
 }
 
 function avisoSchema() {
@@ -289,23 +327,27 @@ function substituirLead(lead) {
 function render() {
   if (!estado.carregado) return;
   el.carregando.classList.add('d-none');
+  if (estado.visao === 'representantes' && !ehSocio()) estado.visao = 'hoje';
 
   const total = estado.leads.length;
   const filtrados = filtrarLeads(estado.leads, estado.filtros);
   const temFiltro = filtroAtivo();
   const v = estado.visao;
+  const visaoMudou = estado.visaoDesenhada !== v;
+  estado.visaoDesenhada = v;
 
   [el.titulo.textContent, el.subtitulo.textContent] = TITULOS[v];
   el.contador.textContent = total ? `${filtrados.length} de ${total}` : '';
   el.btnLimpar.classList.toggle('d-none', !temFiltro);
-  el.filtros.classList.toggle('d-none', v === 'resultados');
+  const semLeads = v === 'resultados' || v === 'representantes';
+  el.filtros.classList.toggle('d-none', semLeads);
   el.chips.classList.toggle('d-none', v === 'hoje');
   atualizarChips();
   atualizarOpcoesSegmento();
   atualizarBadgeHoje();
 
   // Estado vazio: sem nenhum lead, ou filtros que não encontram nada
-  const mostrarVazio = v !== 'resultados' && (!total || !filtrados.length);
+  const mostrarVazio = !semLeads && (!total || !filtrados.length);
   el.vazio.classList.toggle('d-none', !mostrarVazio);
   if (!total) {
     estadoVazio(el.vazio, {
@@ -314,7 +356,7 @@ function render() {
       texto: 'Importe uma planilha com vários de uma vez ou cadastre o primeiro na mão.',
       acoes: [
         { texto: 'Importar planilha', icone: 'bi-upload', classe: 'btn-primary', onClick: () => importacao.abrir() },
-        { texto: 'Cadastrar lead', icone: 'bi-plus-lg', classe: 'btn-success', onClick: () => abrirFormulario(null) },
+        { texto: 'Cadastrar lead', icone: 'bi-plus-lg', classe: 'btn-primary', onClick: () => abrirFormulario(null) },
       ],
     });
   } else if (!filtrados.length) {
@@ -330,11 +372,13 @@ function render() {
   el.resumo.classList.toggle('d-none', v !== 'funil');
   el.lista.classList.toggle('d-none', v !== 'lista' || !filtrados.length);
   el.resultados.classList.toggle('d-none', v !== 'resultados');
+  el.representantes.classList.toggle('d-none', v !== 'representantes');
 
   if (v === 'hoje' && filtrados.length) fila.render(filtrados, { nomeUsuario: nomeUsuario(), nomeDoVendedor });
   else if (v === 'funil') pipeline.render(filtrados); // aparece mesmo vazio: as colunas mostram onde cada lead vai cair
   else if (v === 'lista' && filtrados.length) lista.render(filtrados);
   else if (v === 'resultados') painel.render(estado.leads, estado.membros);
+  else if (v === 'representantes' && visaoMudou) representantes.render();
 }
 
 function atualizarBadgeHoje() {
@@ -419,8 +463,10 @@ function prepararVendedores() {
   el.filtroVendedor.innerHTML = `<option value="">Toda a equipe</option>${opcoes}`;
   if (!estado.membros.some((m) => m.user_id === estado.filtros.vendedor)) estado.filtros.vendedor = '';
   el.filtroVendedor.value = estado.filtros.vendedor;
-  el.filtroVendedor.classList.toggle('d-none', estado.membros.length < 2);
-  el.form.vendedor_id.innerHTML = opcoes || `<option value="${eu ?? ''}">Você</option>`;
+  el.filtroVendedor.classList.toggle('d-none', estado.membros.length < 2 || !ehSocio());
+  // Representante só cadastra lead para si mesmo
+  el.form.vendedor_id.innerHTML = (ehSocio() && opcoes) || `<option value="${eu ?? ''}">Você</option>`;
+  if (!ehSocio()) estado.filtros.vendedor = '';
 }
 
 function filtroAtivo() {

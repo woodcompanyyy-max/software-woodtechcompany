@@ -232,7 +232,7 @@ export function criarImportacao({ leads, membros, usuarioId, gravar, onConcluido
     el.rodape.innerHTML = `
       <button type="button" class="btn btn-link me-auto" id="imp-voltar">Escolher outro arquivo</button>
       ${inv.length + dup.length ? '<button type="button" class="btn btn-outline-secondary" id="imp-baixar">Baixar linhas não importadas</button>' : ''}
-      <button type="button" class="btn btn-success" id="imp-gravar" ${ok.length ? '' : 'disabled'}>
+      <button type="button" class="btn btn-primary" id="imp-gravar" ${ok.length ? '' : 'disabled'}>
         <i class="bi bi-cloud-upload me-1" aria-hidden="true"></i>Importar ${ok.length} lead${ok.length === 1 ? '' : 's'}
       </button>`;
     el.rodape.querySelector('#imp-voltar').addEventListener('click', telaArquivo);

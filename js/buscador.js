@@ -305,7 +305,7 @@ export function criarBuscador({ leads, membros, usuarioId, lerConfig, salvarConf
           </select>
         </div>` : ''}
         <button type="button" class="btn btn-outline-secondary ms-auto" data-bs-dismiss="modal">Fechar</button>
-        <button type="button" class="btn btn-success" id="btn-adicionar" ${marcados.length ? '' : 'disabled'}>
+        <button type="button" class="btn btn-primary" id="btn-adicionar" ${marcados.length ? '' : 'disabled'}>
           <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Adicionar ${marcados.length} ao CRM
         </button>
       </div>`;

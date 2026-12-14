@@ -4,7 +4,7 @@ import { montarMensagem, variaveisDesconhecidas } from './mensagens.js';
 import { MODELOS_SUGERIDOS } from './modelos-sugeridos.js';
 import { textoOuNull } from './validators.js';
 import * as dados from './dados.js';
-import { mensagemDeErro } from './supabase.js';
+import { mensagemDeErro, MODO_LOCAL } from './supabase.js';
 import { escapeHtml, toast, carregando, confirmar } from './ui.js';
 
 const LEAD_EXEMPLO = {
@@ -69,7 +69,7 @@ export function criarConfiguracoes(estado) {
             <button type="button" class="btn btn-sm btn-outline-secondary" data-editar="${m.id}"><i class="bi bi-pencil" aria-hidden="true"></i><span class="visually-hidden">Editar</span></button>
           </div>`).join('')}
       </div>` : '<div class="alert alert-info">Nenhum modelo ainda. Crie o primeiro: ele vira o padrão.</div>'}
-      <button type="button" class="btn btn-success btn-sm" id="cfg-nova-msg"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Novo modelo</button>
+      <button type="button" class="btn btn-primary btn-sm" id="cfg-nova-msg"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Novo modelo</button>
       <button type="button" class="btn btn-outline-secondary btn-sm ms-1" id="cfg-sugestoes" title="Cria modelos prontos (1º contato por segmento e serviço, cobrança, proposta...) para você ajustar">
         <i class="bi bi-magic me-1" aria-hidden="true"></i>Criar modelos sugeridos</button>`;
 
@@ -132,7 +132,7 @@ export function criarConfiguracoes(estado) {
         <div class="d-flex gap-2">
           ${m.id ? '<button type="button" class="btn btn-outline-danger btn-sm me-auto" id="msg-excluir"><i class="bi bi-trash me-1" aria-hidden="true"></i>Excluir</button>' : '<span class="me-auto"></span>'}
           <button type="button" class="btn btn-outline-secondary btn-sm" id="msg-cancelar">Voltar</button>
-          <button type="submit" class="btn btn-success btn-sm" id="msg-salvar"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>Salvar</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="msg-salvar"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>Salvar</button>
         </div>
       </form>`;
 
@@ -242,7 +242,7 @@ export function criarConfiguracoes(estado) {
             </div>
             <div class="col-12 col-sm-5 small text-body-secondary">${escapeHtml(DICA_CADENCIA[e] ?? '')}</div>
           </div>`).join('')}
-        <button type="submit" class="btn btn-success btn-sm mt-2" id="cad-salvar"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>Salvar cadência</button>
+        <button type="submit" class="btn btn-primary btn-sm mt-2" id="cad-salvar"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>Salvar cadência</button>
       </form>`;
 
     el.cadencia.querySelector('form').addEventListener('submit', async (ev) => {
@@ -265,12 +265,17 @@ export function criarConfiguracoes(estado) {
   // ---------------------------------------------------------------
   // Equipe
   // ---------------------------------------------------------------
-  function renderEquipe() {
+  async function renderEquipe() {
     const eu = estado.usuarioId();
+    // Representantes cadastrados no financeiro (aba Comissões): liga cada usuário ao seu cadastro
+    const reps = await dados.listarRepresentantesFinanceiro().catch(() => []);
+    const opcoesRep = (atual) => `<option value="">Não ligado</option>${reps.map((r) =>
+      `<option value="${escapeHtml(r.id)}" ${r.id === atual ? 'selected' : ''}>${escapeHtml(r.nome)}</option>`).join('')}`;
+
     el.equipe.innerHTML = `
       <ul class="list-group mb-3">
         ${estado.membros().map((m) => `
-          <li class="list-group-item d-flex align-items-center gap-2">
+          <li class="list-group-item d-flex flex-wrap align-items-center gap-2" data-membro="${escapeHtml(m.user_id)}">
             <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
             <div class="flex-grow-1">
               ${m.user_id === eu
@@ -281,11 +286,25 @@ export function criarConfiguracoes(estado) {
                 : `<span class="fw-semibold">${escapeHtml(m.nome)}</span>`}
               <div class="small text-body-secondary">${escapeHtml(m.email ?? '')}${m.user_id === eu ? ' · você' : ''}</div>
             </div>
+            ${m.user_id === eu
+              ? '<span class="badge rounded-pill text-bg-primary">Sócio</span>'
+              : `<select class="form-select form-select-sm w-auto" data-papel aria-label="Papel de ${escapeHtml(m.nome)}">
+                   <option value="socio" ${m.papel === 'socio' ? 'selected' : ''}>Sócio (vê tudo)</option>
+                   <option value="representante" ${m.papel !== 'socio' ? 'selected' : ''}>Representante</option>
+                 </select>
+                 <select class="form-select form-select-sm w-auto ${m.papel === 'socio' ? 'd-none' : ''}" data-rep
+                         aria-label="Cadastro de comissão de ${escapeHtml(m.nome)}" title="Cadastro dele na aba Comissões do financeiro">
+                   ${opcoesRep(m.representante_id)}
+                 </select>`}
           </li>`).join('')}
       </ul>
       <div class="alert alert-secondary small mb-0">
-        <b>Para adicionar alguém:</b> no Supabase, vá em <b>Authentication → Users → Add user</b>, informe e-mail e senha
-        e marque <b>Auto Confirm User</b>. A pessoa entra na equipe sozinha e passa a ver todos os leads.
+        <b>Sócio</b> vê tudo: leads de todos, financeiro, buscador, importação e configurações.
+        <b>Representante</b> vê só os leads dele, monta propostas (sem custo, imposto e margem) e vê as comissões dele.
+        Cadastre e ligue cada representante ao login dele na aba <b>Representantes</b>.<br>
+        ${MODO_LOCAL
+          ? '<b>Modo local:</b> quem entrar com outro e-mail neste navegador aparece aqui como representante.'
+          : '<b>Para adicionar alguém:</b> no Supabase, vá em <b>Authentication → Users → Add user</b> e marque <b>Auto Confirm User</b>. A pessoa entra como representante.'}
         O nome que aparece aqui é o que vai na mensagem como <code>{vendedor}</code>.
       </div>`;
 
@@ -302,6 +321,25 @@ export function criarConfiguracoes(estado) {
         toast(mensagemDeErro(erro, 'Salvar nome'), 'erro');
         restaurar();
       }
+    });
+
+    el.equipe.querySelectorAll('[data-membro]').forEach((li) => {
+      const selPapel = li.querySelector('[data-papel]');
+      const selRep = li.querySelector('[data-rep]');
+      if (!selPapel) return;
+      const salvar = async () => {
+        try {
+          await dados.definirPapel(li.dataset.membro, selPapel.value, selRep.value || null);
+          estado.setMembros(await dados.listarMembros());
+          renderEquipe();
+          toast('Equipe atualizada.', 'sucesso');
+        } catch (erro) {
+          toast(mensagemDeErro(erro, 'Salvar papel'), 'erro');
+          renderEquipe();
+        }
+      };
+      selPapel.addEventListener('change', salvar);
+      selRep.addEventListener('change', salvar);
     });
   }
 

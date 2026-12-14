@@ -10,3 +10,7 @@ Thumbs.db
 .vscode/
 .claude/
 node_modules/
+
+# Dados reais do financeiro (repositório é público)
+financeiro/dados-iniciais.json
+*COMPLETO*.md
