@@ -198,9 +198,12 @@
   // ---------------------------------------------------------------
   const css = document.createElement('style');
   css.textContent = `
-    .wt-voltar{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
-      color:var(--ink);text-decoration:none;font:500 14px Inter,system-ui,sans-serif;background:var(--card);white-space:nowrap}
-    .wt-voltar:hover{border-color:var(--acc)}
+    /* Botão redondo e pequeno de voltar ao CRM: não pode roubar espaço das abas */
+    .wt-voltar{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+      color:var(--ink);text-decoration:none;font:600 18px/1 Inter,system-ui,sans-serif;background:var(--card)}
+    .wt-voltar:hover,.wt-voltar:focus-visible{border-color:var(--acc);color:var(--acc)}
+    /* Menu alinhado à direita cortava as primeiras abas quando não cabia: agora rola */
+    #nav{justify-content:safe flex-end}
     ${ehSocio ? '' : `
     /* Representante: só a calculadora de propostas, sem custo, imposto e margem */
     #nav button:not([data-tab="propostas"]){display:none!important}
@@ -215,7 +218,9 @@
       const voltar = document.createElement('a');
       voltar.href = 'app.html';
       voltar.className = 'wt-voltar';
-      voltar.textContent = '← CRM';
+      voltar.textContent = "\u2190";
+      voltar.title = "Voltar ao CRM";
+      voltar.setAttribute("aria-label", "Voltar ao CRM");
       barra.insertBefore(voltar, barra.firstChild);
     }
     if (!ehSocio) {
